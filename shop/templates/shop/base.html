@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}DevStyle Shop{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="{% url 'home' %}"><span class="logo-symbol">&lt;/&gt;</span>DevStyle<span class="logo-end">.shop</span></a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'home' %}#catalogue">Shop</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'orders' %}">My orders</a>
+          <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="link-button" type="submit">Log out</button></form>
+        {% else %}
+          <a href="{% url 'login' %}">Log in</a>
+        {% endif %}
+        <a href="{% url 'cart' %}" class="cart-link">Cart <span>{{ cart_count }}</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="container main">
+    {% for message in messages %}<div role="status" class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="container footer"><span>DevStyle Shop</span><span>Educational Django storefront · Demo orders only</span></footer>
+</body>
+</html>

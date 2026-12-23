@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}{% load static %}
+{% block content %}
+{% if not query and not category %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Made for makers</div>
+    <h1>Code hard.<br>Dress easy.</h1>
+    <p>Everyday essentials for developers, students and anyone who loves building things.</p>
+    <a class="button light" href="#catalogue">Explore the collection <span aria-hidden="true">→</span></a>
+  </div>
+  <img class="hero-image" src="{% static 'shop/images/hoodie.jpg' %}" alt="Developer-inspired hoodie">
+</section>
+{% endif %}
+<section id="catalogue" class="catalogue">
+  <div class="section-heading"><div><h2>Shop the collection</h2><p>Find your next everyday favourite.</p></div>
+    <form class="search" method="get" action="{% url 'home' %}">
+      <label for="search" class="sr-only">Search products</label><input id="search" name="q" value="{{ query }}" placeholder="Search products">
+      {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+      <button class="button" type="submit">Search</button>
+    </form>
+  </div>
+  <div class="filters"><a class="filter {% if not category %}selected{% endif %}" href="{% url 'home' %}?q={{ query|urlencode }}#catalogue">All products</a><a class="filter {% if category == 'Clothing' %}selected{% endif %}" href="?category=Clothing&q={{ query|urlencode }}#catalogue">Clothing</a><a class="filter {% if category == 'Accessories' %}selected{% endif %}" href="?category=Accessories&q={{ query|urlencode }}#catalogue">Accessories</a></div>
+  <div class="product-grid">
+  {% for product in products %}
+    <article class="product-card">
+      <a class="product-img" href="{% url 'product_detail' product.pk %}"><img src="{% static product.image %}" alt="{{ product.name }}"></a>
+      <div class="product-info">
+        <span class="category">{{ product.category }}</span>
+        <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+        <div class="price-row"><span class="price">₹{{ product.price }}</span>
+          {% if product.stock %}<form method="post" action="{% url 'add_to_cart' product.pk %}">{% csrf_token %}<button class="button small" type="submit">Add to cart</button></form>{% else %}<span class="stock-out">Sold out</span>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% empty %}<div class="empty"><h3>No products found</h3><p>Try a different search or category.</p><a class="button" href="{% url 'home' %}">View all products</a></div>{% endfor %}
+  </div>
+</section>
+{% endblock %}

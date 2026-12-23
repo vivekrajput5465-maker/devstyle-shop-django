@@ -1,0 +1,22 @@
+SYSTEM CHECK
+System check identified no issues (0 silenced).
+
+AUTOMATED TESTS
+9 tests ran successfully.
+1. Catalogue search and product details: PASS
+2. Registration: PASS
+3. Login and logout: PASS
+4. Cart quantity update and removal: PASS
+5. Stock limit: PASS
+6. Checkout requires login: PASS
+7. Order total, stock decrement, order history and owner privacy: PASS
+8. Insufficient stock prevents order: PASS
+9. Admin access requires staff: PASS
+
+BROWSER CHECKS
+Home page: 3 product cards, all images loaded.
+Adding the first product: cart showed INR 499.00.
+Proceeding to checkout as a guest: redirected to login.
+Mobile viewport (390px): no horizontal overflow.
+
+Tested with Python 3.14.6 and Django 6.1.3, local development settings.
